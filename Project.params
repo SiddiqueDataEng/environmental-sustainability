@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SSIS:Parameters xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
+  <SSIS:Parameter SSIS:Name="EnvironmentalDB_ConnectionString">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{ABCDEF12-3456-7890-ABCD-EF1234567890}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Main database connection for Environmental Sustainability platform</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=EnvironmentalSustainabilityDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="EPA_API_Endpoint">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{BCDEF123-4567-890A-BCDE-F123456789AB}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">EPA API endpoint for environmental data collection</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">https://api.epa.gov/environmental-data</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="Carbon_Tracking_API">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{CDEF1234-5678-90AB-CDEF-123456789ABC}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Carbon tracking API for emissions data collection</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">https://api.carbontracker.com/emissions</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="ESG_Reporting_Standards">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{DEF12345-6789-0ABC-DEF1-23456789ABCD}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">ESG reporting standards compliance level (GRI, SASB, TCFD, etc.)</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">GRI_STANDARDS_2021</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="Carbon_Neutrality_Target_Year">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{EF123456-789A-BCDE-F123-456789ABCDEF}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Target year for achieving carbon neutrality</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">2030</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="Renewable_Energy_Target_Percentage">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{F1234567-89AB-CDEF-1234-56789ABCDEF1}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Target percentage of renewable energy usage</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">75.0</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">6</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="Water_Conservation_Target_Percentage">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{12345678-9ABC-DEF1-2345-6789ABCDEF12}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Target percentage for water conservation</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">30.0</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">6</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="Waste_Reduction_Target_Percentage">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{23456789-ABCD-EF12-3456-789ABCDEF123}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Target percentage for waste reduction</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">50.0</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">6</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="Enable_Real_Time_Monitoring">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{3456789A-BCDE-F123-4567-89ABCDEF1234}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Enable real-time environmental monitoring</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">True</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">11</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="Sustainability_Reporting_Frequency">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{456789AB-CDEF-1234-5678-9ABCDEF12345}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Frequency for sustainability reporting (Daily, Weekly, Monthly, Quarterly)</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">Monthly</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+</SSIS:Parameters>

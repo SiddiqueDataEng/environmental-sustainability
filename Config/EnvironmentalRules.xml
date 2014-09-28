@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EnvironmentalSustainabilityRules>
+  <CarbonFootprintRules>
+    <EmissionFactors>
+      <Electricity unit="kWh" factor="0.4" scope="2" />
+      <NaturalGas unit="therms" factor="5.3" scope="1" />
+      <Gasoline unit="gallons" factor="19.6" scope="1" />
+      <Diesel unit="gallons" factor="22.4" scope="1" />
+      <Propane unit="gallons" factor="12.7" scope="1" />
+    </EmissionFactors>
+    <Thresholds>
+      <CriticalEmission value="1000" unit="tCO2e" />
+      <HighEmission value="500" unit="tCO2e" />
+      <MediumEmission value="100" unit="tCO2e" />
+    </Thresholds>
+  </CarbonFootprintRules>
+  
+  <EnergyEfficiencyRules>
+    <Benchmarks>
+      <Office building_type="office" benchmark="50" unit="kWh/sqft/year" />
+      <Manufacturing building_type="manufacturing" benchmark="150" unit="kWh/sqft/year" />
+      <Warehouse building_type="warehouse" benchmark="25" unit="kWh/sqft/year" />
+      <Retail building_type="retail" benchmark="75" unit="kWh/sqft/year" />
+    </Benchmarks>
+    <EfficiencyTargets>
+      <Annual reduction_target="5" unit="percent" />
+      <Monthly variance_threshold="10" unit="percent" />
+    </EfficiencyTargets>
+  </EnergyEfficiencyRules>
+  
+  <WasteManagementRules>
+    <RecyclingTargets>
+      <Paper target="90" unit="percent" />
+      <Plastic target="75" unit="percent" />
+      <Metal target="95" unit="percent" />
+      <Glass target="85" unit="percent" />
+      <Electronic target="100" unit="percent" />
+    </RecyclingTargets>
+    <WasteDiversionGoals>
+      <Landfill maximum="10" unit="percent" />
+      <Recycling minimum="60" unit="percent" />
+      <Composting minimum="20" unit="percent" />
+      <EnergyRecovery minimum="10" unit="percent" />
+    </WasteDiversionGoals>
+  </WasteManagementRules>
+  
+  <WaterConservationRules>
+    <UsageBenchmarks>
+      <Office usage="20" unit="gallons/employee/day" />
+      <Manufacturing usage="500" unit="gallons/employee/day" />
+      <Cafeteria usage="50" unit="gallons/meal" />
+      <Landscaping usage="1.5" unit="inches/week" />
+    </UsageBenchmarks>
+    <ConservationTargets>
+      <Annual reduction_target="10" unit="percent" />
+      <Leak detection_threshold="5" unit="percent" />
+    </ConservationTargets>
+  </WaterConservationRules>
+  
+  <ESGReportingRules>
+    <ReportingStandards>
+      <GRI version="2021" mandatory="true" />
+      <SASB industry_specific="true" mandatory="true" />
+      <TCFD climate_disclosure="true" mandatory="true" />
+      <CDP carbon_disclosure="true" mandatory="false" />
+    </ReportingStandards>
+    <DataQualityRules>
+      <Completeness minimum="95" unit="percent" />
+      <Accuracy tolerance="2" unit="percent" />
+      <Timeliness maximum_delay="7" unit="days" />
+    </DataQualityRules>
+  </ESGReportingRules>
+  
+  <ComplianceRules>
+    <RegulatoryRequirements>
+      <EPA_Reporting frequency="annual" mandatory="true" />
+      <State_Environmental frequency="quarterly" mandatory="true" />
+      <Local_Permits frequency="monthly" mandatory="true" />
+      <ISO14001 certification="true" audit_frequency="annual" />
+    </RegulatoryRequirements>
+    <AlertThresholds>
+      <Compliance_Deadline days_before="30" />
+      <Permit_Expiration days_before="60" />
+      <Audit_Due days_before="90" />
+    </AlertThresholds>
+  </ComplianceRules>
+  
+  <SustainabilityGoals>
+    <CarbonNeutral target_year="2030" />
+    <RenewableEnergy target="100" unit="percent" target_year="2025" />
+    <ZeroWaste target="95" unit="percent" target_year="2027" />
+    <WaterPositive target="110" unit="percent" target_year="2028" />
+  </SustainabilityGoals>
+  
+  <MonitoringRules>
+    <RealTimeAlerts>
+      <Energy_Spike threshold="20" unit="percent" />
+      <Water_Leak threshold="10" unit="percent" />
+      <Waste_Overflow threshold="90" unit="percent" />
+      <Air_Quality threshold="100" unit="AQI" />
+    </RealTimeAlerts>
+    <ReportingFrequency>
+      <Daily metrics="energy,water,waste" />
+      <Weekly metrics="emissions,efficiency" />
+      <Monthly metrics="esg,compliance" />
+      <Quarterly metrics="goals,benchmarks" />
+    </ReportingFrequency>
+  </MonitoringRules>
+</EnvironmentalSustainabilityRules>

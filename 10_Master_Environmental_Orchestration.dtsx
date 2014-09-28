@@ -1,0 +1,227 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/30/2026 12:00:00 PM"
+  DTS:CreatorComputerName="ENTERPRISE-SERVER"
+  DTS:CreatorName="SSIS Developer"
+  DTS:DTSID="{9ABCDEF0-1234-5678-9ABC-DEF012345678}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="10_Master_Environmental_Orchestration"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{ABCDEF01-2345-6789-ABCD-EF0123456789}">
+  
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Property DTS:Name="Description">Master orchestration package for Environmental Sustainability platform - coordinates all data extraction, transformation, and ESG reporting processes</DTS:Property>
+  
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{BCDEF012-3456-789A-BCDE-F01234567890}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="OrchestrationStartTime">
+      <DTS:VariableValue DTS:DataType="7">1/30/2026 12:00:00 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{CDEF0123-4567-89AB-CDEF-012345678901}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="TotalRecordsProcessed">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{DEF01234-5678-9ABC-DEF0-123456789012}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="ESGReportingMode">
+      <DTS:VariableValue DTS:DataType="8">COMPREHENSIVE_ESG</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  
+  <DTS:Executables>
+    <!-- Execute Package Task: Extract Environmental Data -->
+    <DTS:Executable DTS:refId="Package\Execute Environmental Data Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{EF012345-6789-ABCD-EF01-23456789ABCD}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Environmental Data Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>01_Extract_Environmental_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Extract Carbon Emissions Data -->
+    <DTS:Executable DTS:refId="Package\Execute Carbon Emissions Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{F0123456-789A-BCDE-F012-3456789ABCDE}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Carbon Emissions Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>02_Extract_Carbon_Emissions_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Extract Energy Consumption Data -->
+    <DTS:Executable DTS:refId="Package\Execute Energy Consumption Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{0123456789AB-CDEF-0123-4567-89ABCDEF0123}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Energy Consumption Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>03_Extract_Energy_Consumption_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Extract Waste Management Data -->
+    <DTS:Executable DTS:refId="Package\Execute Waste Management Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{123456789ABC-DEF0-1234-5678-9ABCDEF01234}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Waste Management Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>04_Extract_Waste_Management_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Extract Water Usage Data -->
+    <DTS:Executable DTS:refId="Package\Execute Water Usage Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{23456789ABCD-EF01-2345-6789-ABCDEF012345}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Water Usage Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>05_Extract_Water_Usage_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Transform ESG Metrics -->
+    <DTS:Executable DTS:refId="Package\Execute ESG Metrics Transform" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{3456789ABCDE-F012-3456-789A-BCDEF0123456}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute ESG Metrics Transform">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>06_Transform_ESG_Metrics.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Transform Carbon Footprint -->
+    <DTS:Executable DTS:refId="Package\Execute Carbon Footprint Transform" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{456789ABCDEF-0123-4567-89AB-CDEF01234567}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Carbon Footprint Transform">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>07_Transform_Carbon_Footprint.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Transform Sustainability Reporting -->
+    <DTS:Executable DTS:refId="Package\Execute Sustainability Reporting Transform" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{56789ABCDEF0-1234-5678-9ABC-DEF012345678}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Sustainability Reporting Transform">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>08_Transform_Sustainability_Reporting.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Load Sustainability Warehouse -->
+    <DTS:Executable DTS:refId="Package\Execute Sustainability Warehouse Load" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{6789ABCDEF01-2345-6789-ABCD-EF0123456789}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Sustainability Warehouse Load">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>09_Load_Sustainability_Warehouse.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute SQL Task: Generate ESG Reports -->
+    <DTS:Executable DTS:refId="Package\Generate ESG Reports" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{789ABCDEF012-3456-789A-BCDE-F01234567890}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Generate ESG Reports">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{EF012345-6789-ABCD-EF01-23456789ABCD}" SQLTask:SqlStatementSource="
+          -- Generate comprehensive ESG summary report
+          INSERT INTO [Main].[ESGReports] (ReportType, ReportingPeriod, ReportData, GeneratedDate)
+          SELECT 
+            'Monthly ESG Summary' as ReportType,
+            CAST(GETDATE() as DATE) as ReportingPeriod,
+            (
+              SELECT 
+                COUNT(DISTINCT o.OrganizationID) as total_organizations,
+                COUNT(DISTINCT f.FacilityID) as total_facilities,
+                SUM(ce.TotalCO2e) as total_carbon_emissions,
+                SUM(ec.Consumption) as total_energy_consumption,
+                SUM(CASE WHEN ec.IsRenewable = 1 THEN ec.Consumption ELSE 0 END) as renewable_energy_consumption,
+                SUM(wu.Consumption) as total_water_usage,
+                SUM(wm.GeneratedQuantity) as total_waste_generated,
+                SUM(wm.RecycledQuantity) as total_waste_recycled,
+                AVG(o.ESGScore) as average_esg_score,
+                COUNT(CASE WHEN ec2.ComplianceStatus = 'Non-Compliant' THEN 1 END) as compliance_violations
+              FROM [Main].[Organizations] o
+              LEFT JOIN [Main].[Facilities] f ON o.OrganizationID = f.OrganizationID
+              LEFT JOIN [Main].[CarbonEmissions] ce ON o.OrganizationID = ce.OrganizationID 
+                AND ce.EmissionDate >= DATEADD(MONTH, -1, GETDATE())
+              LEFT JOIN [Main].[EnergyConsumption] ec ON f.FacilityID = ec.FacilityID 
+                AND ec.ConsumptionDate >= DATEADD(MONTH, -1, GETDATE())
+              LEFT JOIN [Main].[WaterUsage] wu ON f.FacilityID = wu.FacilityID 
+                AND wu.UsageDate >= DATEADD(MONTH, -1, GETDATE())
+              LEFT JOIN [Main].[WasteManagement] wm ON f.FacilityID = wm.FacilityID 
+                AND wm.WasteDate >= DATEADD(MONTH, -1, GETDATE())
+              LEFT JOIN [Main].[EnvironmentalCompliance] ec2 ON o.OrganizationID = ec2.OrganizationID
+                AND ec2.ComplianceDate >= DATEADD(MONTH, -1, GETDATE())
+              WHERE o.IsActive = 1
+              FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
+            ) as ReportData,
+            GETDATE() as GeneratedDate;
+          
+          -- Update orchestration execution log
+          INSERT INTO [LOG].[PackageExecution] (PackageName, ExecutionStatus, StartTime, EndTime, RecordsProcessed)
+          VALUES ('10_Master_Environmental_Orchestration', 'SUCCESS', ?, GETDATE(), ?);
+          
+          -- Generate sustainability performance alerts
+          INSERT INTO [Main].[SustainabilityAlerts] (AlertType, AlertLevel, Description, CreatedDate)
+          SELECT 
+            'Carbon Emissions Trend' as AlertType,
+            CASE 
+              WHEN AVG(TotalCO2e) > LAG(AVG(TotalCO2e)) OVER (ORDER BY YEAR(EmissionDate), MONTH(EmissionDate)) THEN 'Warning'
+              ELSE 'Information'
+            END as AlertLevel,
+            'Monthly carbon emissions: ' + CAST(ROUND(AVG(TotalCO2e), 2) as NVARCHAR(20)) + ' metric tons CO2e' as Description,
+            GETDATE() as CreatedDate
+          FROM [Main].[CarbonEmissions]
+          WHERE EmissionDate >= DATEADD(MONTH, -2, GETDATE())
+          GROUP BY YEAR(EmissionDate), MONTH(EmissionDate)
+          HAVING COUNT(*) > 0;
+        " SQLTask:ParameterMapping="0,Input,OrchestrationStartTime,DATE;1,Input,TotalRecordsProcessed,LONG;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+
+  <DTS:PrecedenceConstraints>
+    <!-- Sequential execution of extract packages -->
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Environmental to Carbon]" DTS:CreationName="" DTS:DTSID="{89ABCDEF0123-4567-89AB-CDEF-012345678901}" DTS:From="Package\Execute Environmental Data Extract" DTS:LogicalAnd="True" DTS:ObjectName="Environmental to Carbon" DTS:To="Package\Execute Carbon Emissions Extract" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Carbon to Energy]" DTS:CreationName="" DTS:DTSID="{9ABCDEF01234-5678-9ABC-DEF0-123456789012}" DTS:From="Package\Execute Carbon Emissions Extract" DTS:LogicalAnd="True" DTS:ObjectName="Carbon to Energy" DTS:To="Package\Execute Energy Consumption Extract" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Energy to Waste]" DTS:CreationName="" DTS:DTSID="{ABCDEF012345-6789-ABCD-EF01-23456789ABCD}" DTS:From="Package\Execute Energy Consumption Extract" DTS:LogicalAnd="True" DTS:ObjectName="Energy to Waste" DTS:To="Package\Execute Waste Management Extract" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Waste to Water]" DTS:CreationName="" DTS:DTSID="{BCDEF0123456-789A-BCDE-F012-3456789ABCDE}" DTS:From="Package\Execute Waste Management Extract" DTS:LogicalAnd="True" DTS:ObjectName="Waste to Water" DTS:To="Package\Execute Water Usage Extract" />
+    
+    <!-- Sequential execution of transform packages -->
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Water to ESG Transform]" DTS:CreationName="" DTS:DTSID="{CDEF01234567-89AB-CDEF-0123-456789ABCDEF}" DTS:From="Package\Execute Water Usage Extract" DTS:LogicalAnd="True" DTS:ObjectName="Water to ESG Transform" DTS:To="Package\Execute ESG Metrics Transform" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[ESG to Carbon Transform]" DTS:CreationName="" DTS:DTSID="{DEF012345678-9ABC-DEF0-1234-56789ABCDEF0}" DTS:From="Package\Execute ESG Metrics Transform" DTS:LogicalAnd="True" DTS:ObjectName="ESG to Carbon Transform" DTS:To="Package\Execute Carbon Footprint Transform" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Carbon to Sustainability Transform]" DTS:CreationName="" DTS:DTSID="{EF0123456789-ABCD-EF01-2345-6789ABCDEF01}" DTS:From="Package\Execute Carbon Footprint Transform" DTS:LogicalAnd="True" DTS:ObjectName="Carbon to Sustainability Transform" DTS:To="Package\Execute Sustainability Reporting Transform" />
+    
+    <!-- Final load and reporting -->
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Sustainability Transform to Load]" DTS:CreationName="" DTS:DTSID="{F012345678AB-CDEF-0123-4567-89ABCDEF0123}" DTS:From="Package\Execute Sustainability Reporting Transform" DTS:LogicalAnd="True" DTS:ObjectName="Sustainability Transform to Load" DTS:To="Package\Execute Sustainability Warehouse Load" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Load to ESG Reports]" DTS:CreationName="" DTS:DTSID="{0123456789BC-DEF0-1234-5678-9ABCDEF01234}" DTS:From="Package\Execute Sustainability Warehouse Load" DTS:LogicalAnd="True" DTS:ObjectName="Load to ESG Reports" DTS:To="Package\Generate ESG Reports" />
+  </DTS:PrecedenceConstraints>
+
+  <DTS:LoggingOptions DTS:EventFilter="OnError,OnWarning,OnInformation,OnTaskFailed,OnProgress,OnVariableValueChanged,OnPostExecute,OnPreExecute" DTS:LoggingMode="Enabled">
+    <DTS:Property DTS:Name="EventFilterKind" DTS:Value="1" />
+    <DTS:Property DTS:Name="LoggingMode" DTS:Value="2" />
+  </DTS:LoggingOptions>
+
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[EnvironmentalDB]" DTS:CreationName="OLEDB" DTS:DTSID="{EF012345-6789-ABCD-EF01-23456789ABCD}" DTS:ObjectName="EnvironmentalDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=EnvironmentalSustainabilityDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+</DTS:Executable>

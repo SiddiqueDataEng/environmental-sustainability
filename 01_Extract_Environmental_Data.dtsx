@@ -1,0 +1,594 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/30/2026 12:00:00 PM"
+  DTS:CreatorComputerName="ENTERPRISE-SERVER"
+  DTS:CreatorName="SSIS Developer"
+  DTS:DTSID="{12345678-9ABC-DEF0-1234-56789ABCDEF0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="01_Extract_Environmental_Data"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{23456789-ABCD-EF01-2345-6789ABCDEF01}">
+  
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Property DTS:Name="Description">Extracts comprehensive environmental data including air quality, water quality, soil conditions, and biodiversity metrics from multiple monitoring systems</DTS:Property>
+  
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{3456789A-BCDE-F012-3456-789ABCDEF012}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="ExtractStartTime">
+      <DTS:VariableValue DTS:DataType="7">1/30/2026 12:00:00 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{456789AB-CDEF-0123-4567-89ABCDEF0123}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="ProcessedRecords">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{56789ABC-DEF0-1234-5678-9ABCDEF01234}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="MonitoringSystems">
+      <DTS:VariableValue DTS:DataType="8">EPA_AirNow,USGS_WaterQuality,NOAA_Climate,IoT_Sensors</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  
+  <DTS:Executables>
+    <!-- Data Flow Task: Extract Environmental Monitoring Data -->
+    <DTS:Executable DTS:refId="Package\Extract Environmental Monitoring Data" DTS:CreationName="Microsoft.Pipeline" DTS:DTSID="{6789ABCD-EF01-2345-6789-ABCDEF012345}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Extract Environmental Monitoring Data" DTS:TaskContact="Extracts environmental data from multiple monitoring systems and APIs">
+      
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline>
+          <components>
+            <!-- Web Service Source: EPA Air Quality API -->
+            <component name="EPA Air Quality API Source" componentClassID="Microsoft.WebServiceTask" contactInfo="Web Service Task;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0">
+              <properties>
+                <property name="ServiceUrl" dataType="System.String">https://api.epa.gov/environmental-data/air-quality</property>
+                <property name="HttpMethod" dataType="System.String">GET</property>
+                <property name="RequestHeaders" dataType="System.String">Authorization: Bearer {EPA_API_TOKEN}</property>
+                <property name="QueryParameters" dataType="System.String">date=today&format=json&pollutants=PM2.5,PM10,O3,NO2,SO2,CO</property>
+              </properties>
+              <outputs>
+                <output name="Web Service Output" />
+              </outputs>
+            </component>
+
+            <!-- Script Component: Environmental Data Processor -->
+            <component name="Environmental Data Processor" componentClassID="Microsoft.ScriptComponentTransform" contactInfo="Script Component;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0">
+              <properties>
+                <property name="UserComponentTypeName" dataType="System.String">Microsoft.SqlServer.Dts.Pipeline.ScriptComponentHost, Microsoft.SqlServer.TxScript, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91</property>
+              </properties>
+              <inputs>
+                <input name="Input 0" hasSideEffects="true">
+                  <inputColumns>
+                    <inputColumn lineageId="1" name="StationID" />
+                    <inputColumn lineageId="2" name="Location" />
+                    <inputColumn lineageId="3" name="MeasurementDate" />
+                    <inputColumn lineageId="4" name="Pollutant" />
+                    <inputColumn lineageId="5" name="Concentration" />
+                    <inputColumn lineageId="6" name="Unit" />
+                    <inputColumn lineageId="7" name="AQI" />
+                    <inputColumn lineageId="8" name="Category" />
+                    <inputColumn lineageId="9" name="WeatherConditions" />
+                    <inputColumn lineageId="10" name="Temperature" />
+                    <inputColumn lineageId="11" name="Humidity" />
+                    <inputColumn lineageId="12" name="WindSpeed" />
+                  </inputColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output name="Output 0" synchronousInputId="1">
+                  <outputColumns>
+                    <outputColumn name="EnvironmentalImpactScore" dataType="r8" />
+                    <outputColumn name="HealthRiskLevel" dataType="i4" />
+                    <outputColumn name="ComplianceStatus" dataType="wstr" length="50" />
+                    <outputColumn name="TrendAnalysis" dataType="wstr" length="100" />
+                    <outputColumn name="SeasonalAdjustment" dataType="r8" />
+                    <outputColumn name="WeatherCorrectedValue" dataType="r8" />
+                    <outputColumn name="ExceedanceFlag" dataType="bool" />
+                    <outputColumn name="DataQualityScore" dataType="r8" />
+                    <outputColumn name="AlertLevel" dataType="wstr" length="50" />
+                    <outputColumn name="RecommendedActions" dataType="wstr" length="500" />
+                    <outputColumn name="ProcessedMetrics" dataType="wstr" length="4000" />
+                  </outputColumns>
+                </output>
+              </outputs>
+              <script>
+                <![CDATA[
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+using System.Text.Json;
+using System.Collections.Generic;
+using System.Linq;
+
+[Microsoft.SqlServer.Dts.Pipeline.SSISScriptComponentEntryPointAttribute]
+public class ScriptMain : UserComponent
+{
+    private Dictionary<string, double> pollutantStandards;
+    private Dictionary<string, double> healthRiskThresholds;
+    private Dictionary<string, double> seasonalFactors;
+    private Dictionary<string, string[]> complianceCategories;
+
+    public override void PreExecute()
+    {
+        base.PreExecute();
+        InitializeEnvironmentalStandards();
+    }
+
+    public override void Input0_ProcessInputRow(Input0Buffer Row)
+    {
+        try
+        {
+            // Calculate comprehensive environmental analytics
+            var impactScore = CalculateEnvironmentalImpactScore(Row);
+            var healthRiskLevel = CalculateHealthRiskLevel(Row);
+            var complianceStatus = DetermineComplianceStatus(Row);
+            var trendAnalysis = AnalyzeTrend(Row);
+            var seasonalAdjustment = CalculateSeasonalAdjustment(Row);
+            var weatherCorrectedValue = CalculateWeatherCorrectedValue(Row);
+            var exceedanceFlag = CheckExceedance(Row);
+            var dataQualityScore = CalculateDataQualityScore(Row);
+            var alertLevel = DetermineAlertLevel(Row);
+            var recommendedActions = GenerateRecommendedActions(Row);
+            var processedMetrics = ProcessEnvironmentalMetrics(Row);
+
+            // Set output values
+            Row.EnvironmentalImpactScore = impactScore;
+            Row.HealthRiskLevel = healthRiskLevel;
+            Row.ComplianceStatus = complianceStatus;
+            Row.TrendAnalysis = trendAnalysis;
+            Row.SeasonalAdjustment = seasonalAdjustment;
+            Row.WeatherCorrectedValue = weatherCorrectedValue;
+            Row.ExceedanceFlag = exceedanceFlag;
+            Row.DataQualityScore = dataQualityScore;
+            Row.AlertLevel = alertLevel;
+            Row.RecommendedActions = recommendedActions;
+            Row.ProcessedMetrics = processedMetrics;
+
+            // Update processing counter
+            Variables.ProcessedRecords++;
+        }
+        catch (Exception ex)
+        {
+            // Log error and set default values
+            Row.EnvironmentalImpactScore = 0.0;
+            Row.HealthRiskLevel = 1;
+            Row.ComplianceStatus = "Unknown";
+            Row.TrendAnalysis = "No Data";
+            Row.SeasonalAdjustment = 1.0;
+            Row.WeatherCorrectedValue = Row.Concentration;
+            Row.ExceedanceFlag = false;
+            Row.DataQualityScore = 0.0;
+            Row.AlertLevel = "None";
+            Row.RecommendedActions = "";
+            Row.ProcessedMetrics = $"{{\"error\": \"{ex.Message}\"}}";
+        }
+    }
+
+    private void InitializeEnvironmentalStandards()
+    {
+        // EPA National Ambient Air Quality Standards (NAAQS)
+        pollutantStandards = new Dictionary<string, double>
+        {
+            {"PM2.5", 35.0}, {"PM10", 150.0}, {"O3", 0.070}, {"NO2", 100.0}, 
+            {"SO2", 75.0}, {"CO", 9.0}, {"Pb", 0.15}
+        };
+
+        // Health risk thresholds
+        healthRiskThresholds = new Dictionary<string, double>
+        {
+            {"PM2.5", 25.0}, {"PM10", 100.0}, {"O3", 0.055}, {"NO2", 80.0}, 
+            {"SO2", 50.0}, {"CO", 6.0}
+        };
+
+        // Seasonal adjustment factors
+        seasonalFactors = new Dictionary<string, double>
+        {
+            {"Winter", 1.2}, {"Spring", 1.0}, {"Summer", 1.3}, {"Fall", 1.1}
+        };
+
+        // Compliance categories
+        complianceCategories = new Dictionary<string, string[]>
+        {
+            {"Good", new[] {"0-50", "Green", "Satisfactory"}},
+            {"Moderate", new[] {"51-100", "Yellow", "Acceptable"}},
+            {"Unhealthy for Sensitive Groups", new[] {"101-150", "Orange", "Caution"}},
+            {"Unhealthy", new[] {"151-200", "Red", "Unhealthy"}},
+            {"Very Unhealthy", new[] {"201-300", "Purple", "Alert"}},
+            {"Hazardous", new[] {"301+", "Maroon", "Emergency"}}
+        };
+    }
+
+    private double CalculateEnvironmentalImpactScore(Input0Buffer row)
+    {
+        double impactScore = 0.0;
+        
+        // Base impact from pollutant concentration
+        if (pollutantStandards.ContainsKey(row.Pollutant))
+        {
+            double standard = pollutantStandards[row.Pollutant];
+            double ratio = row.Concentration / standard;
+            
+            if (ratio <= 0.5) impactScore = 20.0; // Very low impact
+            else if (ratio <= 1.0) impactScore = 40.0; // Low impact
+            else if (ratio <= 1.5) impactScore = 60.0; // Moderate impact
+            else if (ratio <= 2.0) impactScore = 80.0; // High impact
+            else impactScore = 100.0; // Very high impact
+        }
+        
+        // AQI adjustment
+        if (row.AQI <= 50) impactScore *= 0.8;
+        else if (row.AQI <= 100) impactScore *= 1.0;
+        else if (row.AQI <= 150) impactScore *= 1.2;
+        else if (row.AQI <= 200) impactScore *= 1.5;
+        else impactScore *= 2.0;
+        
+        // Weather condition adjustment
+        if (!row.WeatherConditions_IsNull)
+        {
+            string weather = row.WeatherConditions.ToLower();
+            if (weather.Contains("rain") || weather.Contains("wind"))
+                impactScore *= 0.9; // Weather helps disperse pollutants
+            else if (weather.Contains("calm") || weather.Contains("inversion"))
+                impactScore *= 1.2; // Weather traps pollutants
+        }
+        
+        return Math.Max(0.0, Math.Min(100.0, impactScore));
+    }
+
+    private int CalculateHealthRiskLevel(Input0Buffer row)
+    {
+        int riskLevel = 1; // Low risk
+        
+        if (healthRiskThresholds.ContainsKey(row.Pollutant))
+        {
+            double threshold = healthRiskThresholds[row.Pollutant];
+            double ratio = row.Concentration / threshold;
+            
+            if (ratio <= 0.5) riskLevel = 1; // Low
+            else if (ratio <= 1.0) riskLevel = 2; // Moderate
+            else if (ratio <= 1.5) riskLevel = 3; // High
+            else if (ratio <= 2.0) riskLevel = 4; // Very High
+            else riskLevel = 5; // Extreme
+        }
+        
+        // AQI-based adjustment
+        if (row.AQI > 200) riskLevel = Math.Max(riskLevel, 5);
+        else if (row.AQI > 150) riskLevel = Math.Max(riskLevel, 4);
+        else if (row.AQI > 100) riskLevel = Math.Max(riskLevel, 3);
+        
+        return riskLevel;
+    }
+
+    private string DetermineComplianceStatus(Input0Buffer row)
+    {
+        if (pollutantStandards.ContainsKey(row.Pollutant))
+        {
+            double standard = pollutantStandards[row.Pollutant];
+            double ratio = row.Concentration / standard;
+            
+            if (ratio <= 0.8) return "Compliant";
+            else if (ratio <= 1.0) return "Near Limit";
+            else if (ratio <= 1.2) return "Exceedance";
+            else return "Significant Violation";
+        }
+        
+        // AQI-based compliance
+        if (row.AQI <= 100) return "Compliant";
+        else if (row.AQI <= 150) return "Moderate Concern";
+        else return "Non-Compliant";
+    }
+
+    private string AnalyzeTrend(Input0Buffer row)
+    {
+        // Simplified trend analysis based on current conditions
+        // In reality, this would analyze historical data
+        
+        if (row.AQI <= 50) return "Improving";
+        else if (row.AQI <= 100) return "Stable";
+        else if (row.AQI <= 150) return "Concerning";
+        else return "Deteriorating";
+    }
+
+    private double CalculateSeasonalAdjustment(Input0Buffer row)
+    {
+        string season = GetSeason(row.MeasurementDate);
+        
+        if (seasonalFactors.ContainsKey(season))
+        {
+            return seasonalFactors[season];
+        }
+        
+        return 1.0; // No adjustment
+    }
+
+    private double CalculateWeatherCorrectedValue(Input0Buffer row)
+    {
+        double correctedValue = row.Concentration;
+        
+        // Temperature correction
+        if (!row.Temperature_IsNull)
+        {
+            if (row.Temperature > 85) correctedValue *= 1.1; // High temp increases concentration
+            else if (row.Temperature < 32) correctedValue *= 0.9; // Cold temp decreases concentration
+        }
+        
+        // Wind speed correction
+        if (!row.WindSpeed_IsNull)
+        {
+            if (row.WindSpeed > 15) correctedValue *= 0.8; // High wind disperses pollutants
+            else if (row.WindSpeed < 3) correctedValue *= 1.2; // Low wind traps pollutants
+        }
+        
+        // Humidity correction
+        if (!row.Humidity_IsNull)
+        {
+            if (row.Humidity > 80) correctedValue *= 1.05; // High humidity can increase some pollutants
+            else if (row.Humidity < 30) correctedValue *= 0.95; // Low humidity decreases some pollutants
+        }
+        
+        return correctedValue;
+    }
+
+    private bool CheckExceedance(Input0Buffer row)
+    {
+        if (pollutantStandards.ContainsKey(row.Pollutant))
+        {
+            return row.Concentration > pollutantStandards[row.Pollutant];
+        }
+        
+        return row.AQI > 100; // General AQI exceedance
+    }
+
+    private double CalculateDataQualityScore(Input0Buffer row)
+    {
+        double qualityScore = 100.0; // Start with perfect score
+        
+        // Check for missing data
+        if (row.Concentration_IsNull) qualityScore -= 50.0;
+        if (row.AQI_IsNull) qualityScore -= 20.0;
+        if (row.WeatherConditions_IsNull) qualityScore -= 10.0;
+        if (row.Temperature_IsNull) qualityScore -= 10.0;
+        if (row.Humidity_IsNull) qualityScore -= 5.0;
+        if (row.WindSpeed_IsNull) qualityScore -= 5.0;
+        
+        // Check for reasonable values
+        if (row.Concentration < 0) qualityScore -= 30.0;
+        if (row.AQI < 0 || row.AQI > 500) qualityScore -= 20.0;
+        if (!row.Temperature_IsNull && (row.Temperature < -50 || row.Temperature > 150)) qualityScore -= 15.0;
+        if (!row.Humidity_IsNull && (row.Humidity < 0 || row.Humidity > 100)) qualityScore -= 10.0;
+        
+        return Math.Max(0.0, qualityScore);
+    }
+
+    private string DetermineAlertLevel(Input0Buffer row)
+    {
+        if (row.AQI <= 50) return "None";
+        else if (row.AQI <= 100) return "Information";
+        else if (row.AQI <= 150) return "Warning";
+        else if (row.AQI <= 200) return "Alert";
+        else if (row.AQI <= 300) return "Emergency";
+        else return "Hazardous";
+    }
+
+    private string GenerateRecommendedActions(Input0Buffer row)
+    {
+        var actions = new List<string>();
+        
+        if (row.AQI > 150)
+        {
+            actions.Add("Limit outdoor activities");
+            actions.Add("Use air purifiers indoors");
+        }
+        
+        if (row.AQI > 200)
+        {
+            actions.Add("Avoid outdoor exercise");
+            actions.Add("Keep windows closed");
+        }
+        
+        if (CheckExceedance(row))
+        {
+            actions.Add("Investigate pollution sources");
+            actions.Add("Implement emission controls");
+        }
+        
+        if (CalculateDataQualityScore(row) < 80)
+        {
+            actions.Add("Verify sensor calibration");
+            actions.Add("Check data transmission");
+        }
+        
+        return string.Join("; ", actions);
+    }
+
+    private string ProcessEnvironmentalMetrics(Input0Buffer row)
+    {
+        var metrics = new Dictionary<string, object>
+        {
+            {"station_id", row.StationID},
+            {"location", row.Location},
+            {"measurement_date", row.MeasurementDate},
+            {"pollutant_data", new {
+                pollutant = row.Pollutant,
+                concentration = row.Concentration,
+                unit = row.Unit,
+                aqi = row.AQI,
+                category = row.Category
+            }},
+            {"environmental_analysis", new {
+                impact_score = CalculateEnvironmentalImpactScore(row),
+                health_risk_level = CalculateHealthRiskLevel(row),
+                compliance_status = DetermineComplianceStatus(row),
+                trend_analysis = AnalyzeTrend(row)
+            }},
+            {"weather_factors", new {
+                temperature = row.Temperature_IsNull ? null : (object)row.Temperature,
+                humidity = row.Humidity_IsNull ? null : (object)row.Humidity,
+                wind_speed = row.WindSpeed_IsNull ? null : (object)row.WindSpeed,
+                weather_conditions = row.WeatherConditions_IsNull ? null : row.WeatherConditions,
+                weather_corrected_value = CalculateWeatherCorrectedValue(row)
+            }},
+            {"quality_assessment", new {
+                data_quality_score = CalculateDataQualityScore(row),
+                exceedance_flag = CheckExceedance(row),
+                alert_level = DetermineAlertLevel(row)
+            }},
+            {"recommendations", GenerateRecommendedActions(row)},
+            {"processing_timestamp", DateTime.Now}
+        };
+        
+        return JsonSerializer.Serialize(metrics);
+    }
+
+    private string GetSeason(DateTime date)
+    {
+        int month = date.Month;
+        
+        if (month >= 3 && month <= 5) return "Spring";
+        if (month >= 6 && month <= 8) return "Summer";
+        if (month >= 9 && month <= 11) return "Fall";
+        return "Winter";
+    }
+}
+                ]]>
+              </script>
+            </component>
+
+            <!-- Conditional Split: Data Quality and Compliance Check -->
+            <component name="Data Quality and Compliance Check" componentClassID="Microsoft.ConditionalSplit" contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0">
+              <properties>
+                <property name="DefaultOutputName" dataType="System.String">Quality Failed</property>
+              </properties>
+              <inputs>
+                <input name="Conditional Split Input" />
+              </inputs>
+              <outputs>
+                <output name="High Quality Compliant Data" synchronousInputId="1">
+                  <properties>
+                    <property name="Expression" dataType="System.String">DataQualityScore > 80.0 && ComplianceStatus == "Compliant" && !ISNULL(ProcessedMetrics)</property>
+                    <property name="FriendlyExpression" dataType="System.String">DataQualityScore > 80.0 && ComplianceStatus == "Compliant" && !ISNULL(ProcessedMetrics)</property>
+                  </properties>
+                </output>
+                <output name="Standard Quality Data" synchronousInputId="1">
+                  <properties>
+                    <property name="Expression" dataType="System.String">DataQualityScore > 60.0 && !ISNULL(ProcessedMetrics)</property>
+                    <property name="FriendlyExpression" dataType="System.String">DataQualityScore > 60.0 && !ISNULL(ProcessedMetrics)</property>
+                  </properties>
+                </output>
+                <output name="Non-Compliant Data" synchronousInputId="1">
+                  <properties>
+                    <property name="Expression" dataType="System.String">ExceedanceFlag == TRUE || ComplianceStatus == "Non-Compliant"</property>
+                    <property name="FriendlyExpression" dataType="System.String">ExceedanceFlag == TRUE || ComplianceStatus == "Non-Compliant"</property>
+                  </properties>
+                </output>
+                <output name="Quality Failed" synchronousInputId="1" isErrorOut="false" />
+              </outputs>
+            </component>
+
+            <!-- OLE DB Destination: High Quality Compliant Data -->
+            <component name="High Quality Compliant Destination" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">[Main].[EnvironmentalData]</property>
+                <property name="AccessMode" dataType="System.Int32">3</property>
+                <property name="FastLoadOptions" dataType="System.String">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property name="FastLoadMaxInsertCommitSize" dataType="System.Int32">2147483647</property>
+              </properties>
+              <inputs>
+                <input name="OLE DB Destination Input" hasSideEffects="true" />
+              </inputs>
+            </component>
+
+            <!-- OLE DB Destination: Standard Quality Data -->
+            <component name="Standard Quality Destination" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">[Main].[EnvironmentalData_Review]</property>
+                <property name="AccessMode" dataType="System.Int32">3</property>
+                <property name="FastLoadOptions" dataType="System.String">TABLOCK</property>
+              </properties>
+              <inputs>
+                <input name="OLE DB Destination Input" hasSideEffects="true" />
+              </inputs>
+            </component>
+
+            <!-- OLE DB Destination: Non-Compliant Data -->
+            <component name="Non-Compliant Destination" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">[Main].[EnvironmentalData_Alerts]</property>
+                <property name="AccessMode" dataType="System.Int32">3</property>
+                <property name="FastLoadOptions" dataType="System.String">TABLOCK</property>
+              </properties>
+              <inputs>
+                <input name="OLE DB Destination Input" hasSideEffects="true" />
+              </inputs>
+            </component>
+
+            <!-- OLE DB Destination: Quality Failed Records -->
+            <component name="Quality Failed Destination" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">[LOG].[EnvironmentalData_Errors]</property>
+                <property name="AccessMode" dataType="System.Int32">3</property>
+                <property name="FastLoadOptions" dataType="System.String">TABLOCK</property>
+              </properties>
+              <inputs>
+                <input name="OLE DB Destination Input" hasSideEffects="true" />
+              </inputs>
+            </component>
+          </components>
+
+          <paths>
+            <path startId="EPA Air Quality API Source.Web Service Output" endId="Environmental Data Processor.Input 0" />
+            <path startId="Environmental Data Processor.Output 0" endId="Data Quality and Compliance Check.Conditional Split Input" />
+            <path startId="Data Quality and Compliance Check.High Quality Compliant Data" endId="High Quality Compliant Destination.OLE DB Destination Input" />
+            <path startId="Data Quality and Compliance Check.Standard Quality Data" endId="Standard Quality Destination.OLE DB Destination Input" />
+            <path startId="Data Quality and Compliance Check.Non-Compliant Data" endId="Non-Compliant Destination.OLE DB Destination Input" />
+            <path startId="Data Quality and Compliance Check.Quality Failed" endId="Quality Failed Destination.OLE DB Destination Input" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute SQL Task: Update Processing Status -->
+    <DTS:Executable DTS:refId="Package\Update Processing Status" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{789ABCDE-F012-3456-789A-BCDEF0123456}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Update Processing Status">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{6789ABCD-EF01-2345-6789-ABCDEF012345}" SQLTask:SqlStatementSource="
+          UPDATE [STG].[EnvironmentalData_Raw] 
+          SET ProcessingStatus = 'COMPLETED',
+              ProcessedDate = GETDATE(),
+              ProcessedRecords = ?
+          WHERE ProcessingStatus = 'PENDING'
+            AND CreatedDate >= DATEADD(day, -1, GETDATE());
+          
+          INSERT INTO [LOG].[PackageExecution] (PackageName, ExecutionStatus, StartTime, EndTime, RecordsProcessed)
+          VALUES ('01_Extract_Environmental_Data', 'SUCCESS', ?, GETDATE(), ?);
+          
+          -- Generate environmental alerts for non-compliant data
+          INSERT INTO [Main].[EnvironmentalAlerts] (AlertType, AlertLevel, Description, CreatedDate)
+          SELECT 
+            'Air Quality Exceedance' as AlertType,
+            'High' as AlertLevel,
+            'Air quality standards exceeded at ' + CAST(COUNT(*) as NVARCHAR(10)) + ' monitoring stations' as Description,
+            GETDATE() as CreatedDate
+          FROM [Main].[EnvironmentalData_Alerts]
+          WHERE MeasurementDate >= CAST(GETDATE() as DATE)
+          HAVING COUNT(*) > 0;
+        " SQLTask:ParameterMapping="0,Input,ProcessedRecords,LONG;1,Input,ExtractStartTime,DATE;2,Input,ProcessedRecords,LONG;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Extract to Update]" DTS:CreationName="" DTS:DTSID="{89ABCDEF-0123-4567-89AB-CDEF01234567}" DTS:From="Package\Extract Environmental Monitoring Data" DTS:LogicalAnd="True" DTS:ObjectName="Extract to Update" DTS:To="Package\Update Processing Status" />
+  </DTS:PrecedenceConstraints>
+
+  <DTS:LoggingOptions DTS:EventFilter="OnError,OnWarning,OnInformation,OnTaskFailed,OnProgress,OnVariableValueChanged,OnPostExecute,OnPreExecute" DTS:LoggingMode="Enabled">
+    <DTS:Property DTS:Name="EventFilterKind" DTS:Value="1" />
+    <DTS:Property DTS:Name="LoggingMode" DTS:Value="2" />
+  </DTS:LoggingOptions>
+
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[EnvironmentalDB]" DTS:CreationName="OLEDB" DTS:DTSID="{6789ABCD-EF01-2345-6789-ABCDEF012345}" DTS:ObjectName="EnvironmentalDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=EnvironmentalSustainabilityDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+</DTS:Executable>
